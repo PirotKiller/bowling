@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "bowling:block/lane/pine_lane",
+    "up": "bowling:block/lane/pine_lane",
+    "down": "bowling:block/lane/pine_lane_side",
+    "north": "bowling:block/lane/pine_lane_side",
+    "south": "bowling:block/lane/pine_lane_side",
+    "east": "bowling:block/lane/pine_lane_side",
+    "west": "bowling:block/lane/pine_lane_side"
+  }
+}

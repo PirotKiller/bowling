@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "B",
+    "R",
+    "B"
+  ],
+  "key": {
+    "B": {
+      "item": "minecraft:birch_planks"
+    },
+    "R": {
+      "item": "minecraft:red_dye"
+    }
+  },
+  "result": {
+    "item": "bowling:bowling_pin",
+    "count": 2
+  }
+}

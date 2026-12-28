@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "bowling:block/decal/pin_spots"
+    },
+    "facing=east": {
+      "model": "bowling:block/decal/pin_spots",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "bowling:block/decal/pin_spots",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "bowling:block/decal/pin_spots",
+      "y": 270
+    }
+  }
+}

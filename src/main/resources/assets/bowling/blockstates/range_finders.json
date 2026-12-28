@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "bowling:block/decal/range_finders"
+    },
+    "facing=east": {
+      "model": "bowling:block/decal/range_finders",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "bowling:block/decal/range_finders",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "bowling:block/decal/range_finders",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "bowling:block/ball_rack"
+    },
+    "facing=east": {
+      "model": "bowling:block/ball_rack",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "bowling:block/ball_rack",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "bowling:block/ball_rack",
+      "y": 270
+    }
+  }
+}

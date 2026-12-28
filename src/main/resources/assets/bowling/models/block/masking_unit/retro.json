@@ -1,0 +1,6 @@
+{
+  "parent": "bowling:block/masking_unit/template",
+  "textures": {
+    "art": "bowling:block/masking/retro"
+  }
+}

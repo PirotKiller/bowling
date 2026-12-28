@@ -1,0 +1,68 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "bowling:item/oil_pattern/house"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "bowling:pattern": 0.0
+      },
+      "model": "bowling:item/oil_pattern/house"
+    },
+    {
+      "predicate": {
+        "bowling:pattern": 0.01
+      },
+      "model": "bowling:item/oil_pattern/cheetah"
+    },
+    {
+      "predicate": {
+        "bowling:pattern": 0.02
+      },
+      "model": "bowling:item/oil_pattern/wolf"
+    },
+    {
+      "predicate": {
+        "bowling:pattern": 0.03
+      },
+      "model": "bowling:item/oil_pattern/bear"
+    },
+    {
+      "predicate": {
+        "bowling:pattern": 0.04
+      },
+      "model": "bowling:item/oil_pattern/scorpion"
+    },
+    {
+      "predicate": {
+        "bowling:pattern": 0.05
+      },
+      "model": "bowling:item/oil_pattern/shark"
+    },
+    {
+      "predicate": {
+        "bowling:pattern": 0.06
+      },
+      "model": "bowling:item/oil_pattern/us_open_2025_1"
+    },
+    {
+      "predicate": {
+        "bowling:pattern": 0.07
+      },
+      "model": "bowling:item/oil_pattern/us_open_2025_2"
+    },
+    {
+      "predicate": {
+        "bowling:pattern": 0.08
+      },
+      "model": "bowling:item/oil_pattern/us_open_2025_3"
+    },
+    {
+      "predicate": {
+        "bowling:pattern": 0.09
+      },
+      "model": "bowling:item/oil_pattern/us_open_2025_4"
+    }
+  ]
+}

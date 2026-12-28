@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:paper"
+    },
+    {
+      "item": "minecraft:black_dye"
+    },
+    {
+      "item": "minecraft:melon_seeds"
+    }
+  ],
+  "result": {
+    "item": "bowling:lane_dots",
+    "count": 8
+  }
+}

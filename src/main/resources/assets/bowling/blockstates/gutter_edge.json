@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "bowling:block/gutter_edge"
+    },
+    "facing=east": {
+      "model": "bowling:block/gutter_edge",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "bowling:block/gutter_edge",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "bowling:block/gutter_edge",
+      "y": 270
+    }
+  }
+}

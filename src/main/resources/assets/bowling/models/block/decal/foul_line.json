@@ -1,0 +1,8 @@
+{
+  "parent": "bowling:block/decal/template_decal",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "decal": "bowling:block/lane/decal/foul_line",
+    "particle": "bowling:block/lane/decal/foul_line"
+  }
+}

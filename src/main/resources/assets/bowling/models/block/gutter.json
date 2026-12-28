@@ -1,0 +1,717 @@
+{
+  "textures": {
+    "gutter": "bowling:block/lane/gutter",
+    "capping": "bowling:block/lane/capping",
+    "particle": "bowling:block/lane/gutter"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        12,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.0,
+            4,
+            16.0,
+            16
+          ],
+          "texture": "#capping"
+        },
+        "east": {
+          "uv": [
+            0.0,
+            4,
+            16.0,
+            16
+          ],
+          "texture": "#capping"
+        },
+        "south": {
+          "uv": [
+            0.0,
+            4,
+            16.0,
+            16
+          ],
+          "texture": "#capping"
+        },
+        "west": {
+          "uv": [
+            0.0,
+            4,
+            16.0,
+            16
+          ],
+          "texture": "#capping"
+        },
+        "down": {
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ],
+          "texture": "#capping"
+        }
+      }
+    },
+    {
+      "from": [
+        0.0,
+        12,
+        0
+      ],
+      "to": [
+        0.5,
+        15.3,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            15.5,
+            0.7,
+            16.0,
+            4.0
+          ],
+          "texture": "#gutter"
+        },
+        "east": {
+          "uv": [
+            0.0,
+            0.7,
+            16.0,
+            4.0
+          ],
+          "texture": "#gutter"
+        },
+        "south": {
+          "uv": [
+            0.0,
+            0.7,
+            0.5,
+            4.0
+          ],
+          "texture": "#gutter"
+        },
+        "west": {
+          "uv": [
+            0.0,
+            0.7,
+            16.0,
+            4.0
+          ],
+          "texture": "#gutter"
+        },
+        "up": {
+          "uv": [
+            0.0,
+            0.0,
+            0.5,
+            16.0
+          ],
+          "texture": "#gutter"
+        }
+      }
+    },
+    {
+      "from": [
+        0.5,
+        12,
+        0
+      ],
+      "to": [
+        1.2,
+        14.4,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            14.8,
+            1.6,
+            15.5,
+            4.0
+          ],
+          "texture": "#gutter"
+        },
+        "east": {
+          "uv": [
+            0.0,
+            1.6,
+            16.0,
+            4.0
+          ],
+          "texture": "#gutter"
+        },
+        "south": {
+          "uv": [
+            0.5,
+            1.6,
+            1.2,
+            4.0
+          ],
+          "texture": "#gutter"
+        },
+        "west": {
+          "uv": [
+            0.0,
+            1.6,
+            16.0,
+            4.0
+          ],
+          "texture": "#gutter"
+        },
+        "up": {
+          "uv": [
+            0.5,
+            0.0,
+            1.2,
+            16.0
+          ],
+          "texture": "#gutter"
+        }
+      }
+    },
+    {
+      "from": [
+        1.2,
+        12,
+        0
+      ],
+      "to": [
+        2.8,
+        14.0,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            13.2,
+            2.0,
+            14.8,
+            4.0
+          ],
+          "texture": "#gutter"
+        },
+        "east": {
+          "uv": [
+            0.0,
+            2.0,
+            16.0,
+            4.0
+          ],
+          "texture": "#gutter"
+        },
+        "south": {
+          "uv": [
+            1.2,
+            2.0,
+            2.8,
+            4.0
+          ],
+          "texture": "#gutter"
+        },
+        "west": {
+          "uv": [
+            0.0,
+            2.0,
+            16.0,
+            4.0
+          ],
+          "texture": "#gutter"
+        },
+        "up": {
+          "uv": [
+            1.2,
+            0.0,
+            2.8,
+            16.0
+          ],
+          "texture": "#gutter"
+        }
+      }
+    },
+    {
+      "from": [
+        2.8,
+        12,
+        0
+      ],
+      "to": [
+        3.5,
+        14.4,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12.5,
+            1.6,
+            13.2,
+            4.0
+          ],
+          "texture": "#gutter"
+        },
+        "east": {
+          "uv": [
+            0.0,
+            1.6,
+            16.0,
+            4.0
+          ],
+          "texture": "#gutter"
+        },
+        "south": {
+          "uv": [
+            2.8,
+            1.6,
+            3.5,
+            4.0
+          ],
+          "texture": "#gutter"
+        },
+        "west": {
+          "uv": [
+            0.0,
+            1.6,
+            16.0,
+            4.0
+          ],
+          "texture": "#gutter"
+        },
+        "up": {
+          "uv": [
+            2.8,
+            0.0,
+            3.5,
+            16.0
+          ],
+          "texture": "#gutter"
+        }
+      }
+    },
+    {
+      "from": [
+        3.5,
+        12,
+        0
+      ],
+      "to": [
+        4.0,
+        15.3,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12.0,
+            0.7,
+            12.5,
+            4.0
+          ],
+          "texture": "#gutter"
+        },
+        "east": {
+          "uv": [
+            0.0,
+            0.7,
+            16.0,
+            4.0
+          ],
+          "texture": "#gutter"
+        },
+        "south": {
+          "uv": [
+            3.5,
+            0.7,
+            4.0,
+            4.0
+          ],
+          "texture": "#gutter"
+        },
+        "west": {
+          "uv": [
+            0.0,
+            0.7,
+            16.0,
+            4.0
+          ],
+          "texture": "#gutter"
+        },
+        "up": {
+          "uv": [
+            3.5,
+            0.0,
+            4.0,
+            16.0
+          ],
+          "texture": "#gutter"
+        }
+      }
+    },
+    {
+      "from": [
+        4,
+        12,
+        0
+      ],
+      "to": [
+        12,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            0,
+            12,
+            4
+          ],
+          "texture": "#capping"
+        },
+        "east": {
+          "uv": [
+            0.0,
+            0,
+            16.0,
+            4
+          ],
+          "texture": "#capping"
+        },
+        "south": {
+          "uv": [
+            4,
+            0,
+            12,
+            4
+          ],
+          "texture": "#capping"
+        },
+        "west": {
+          "uv": [
+            0.0,
+            0,
+            16.0,
+            4
+          ],
+          "texture": "#capping"
+        },
+        "up": {
+          "uv": [
+            4,
+            0.0,
+            12,
+            16.0
+          ],
+          "texture": "#capping"
+        }
+      }
+    },
+    {
+      "from": [
+        12.0,
+        12,
+        0
+      ],
+      "to": [
+        12.5,
+        15.3,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3.5,
+            0.7,
+            4.0,
+            4.0
+          ],
+          "texture": "#gutter"
+        },
+        "east": {
+          "uv": [
+            0.0,
+            0.7,
+            16.0,
+            4.0
+          ],
+          "texture": "#gutter"
+        },
+        "south": {
+          "uv": [
+            12.0,
+            0.7,
+            12.5,
+            4.0
+          ],
+          "texture": "#gutter"
+        },
+        "west": {
+          "uv": [
+            0.0,
+            0.7,
+            16.0,
+            4.0
+          ],
+          "texture": "#gutter"
+        },
+        "up": {
+          "uv": [
+            12.0,
+            0.0,
+            12.5,
+            16.0
+          ],
+          "texture": "#gutter"
+        }
+      }
+    },
+    {
+      "from": [
+        12.5,
+        12,
+        0
+      ],
+      "to": [
+        13.2,
+        14.4,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2.8,
+            1.6,
+            3.5,
+            4.0
+          ],
+          "texture": "#gutter"
+        },
+        "east": {
+          "uv": [
+            0.0,
+            1.6,
+            16.0,
+            4.0
+          ],
+          "texture": "#gutter"
+        },
+        "south": {
+          "uv": [
+            12.5,
+            1.6,
+            13.2,
+            4.0
+          ],
+          "texture": "#gutter"
+        },
+        "west": {
+          "uv": [
+            0.0,
+            1.6,
+            16.0,
+            4.0
+          ],
+          "texture": "#gutter"
+        },
+        "up": {
+          "uv": [
+            12.5,
+            0.0,
+            13.2,
+            16.0
+          ],
+          "texture": "#gutter"
+        }
+      }
+    },
+    {
+      "from": [
+        13.2,
+        12,
+        0
+      ],
+      "to": [
+        14.8,
+        14.0,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1.2,
+            2.0,
+            2.8,
+            4.0
+          ],
+          "texture": "#gutter"
+        },
+        "east": {
+          "uv": [
+            0.0,
+            2.0,
+            16.0,
+            4.0
+          ],
+          "texture": "#gutter"
+        },
+        "south": {
+          "uv": [
+            13.2,
+            2.0,
+            14.8,
+            4.0
+          ],
+          "texture": "#gutter"
+        },
+        "west": {
+          "uv": [
+            0.0,
+            2.0,
+            16.0,
+            4.0
+          ],
+          "texture": "#gutter"
+        },
+        "up": {
+          "uv": [
+            13.2,
+            0.0,
+            14.8,
+            16.0
+          ],
+          "texture": "#gutter"
+        }
+      }
+    },
+    {
+      "from": [
+        14.8,
+        12,
+        0
+      ],
+      "to": [
+        15.5,
+        14.4,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.5,
+            1.6,
+            1.2,
+            4.0
+          ],
+          "texture": "#gutter"
+        },
+        "east": {
+          "uv": [
+            0.0,
+            1.6,
+            16.0,
+            4.0
+          ],
+          "texture": "#gutter"
+        },
+        "south": {
+          "uv": [
+            14.8,
+            1.6,
+            15.5,
+            4.0
+          ],
+          "texture": "#gutter"
+        },
+        "west": {
+          "uv": [
+            0.0,
+            1.6,
+            16.0,
+            4.0
+          ],
+          "texture": "#gutter"
+        },
+        "up": {
+          "uv": [
+            14.8,
+            0.0,
+            15.5,
+            16.0
+          ],
+          "texture": "#gutter"
+        }
+      }
+    },
+    {
+      "from": [
+        15.5,
+        12,
+        0
+      ],
+      "to": [
+        16.0,
+        15.3,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.0,
+            0.7,
+            0.5,
+            4.0
+          ],
+          "texture": "#gutter"
+        },
+        "east": {
+          "uv": [
+            0.0,
+            0.7,
+            16.0,
+            4.0
+          ],
+          "texture": "#gutter"
+        },
+        "south": {
+          "uv": [
+            15.5,
+            0.7,
+            16.0,
+            4.0
+          ],
+          "texture": "#gutter"
+        },
+        "west": {
+          "uv": [
+            0.0,
+            0.7,
+            16.0,
+            4.0
+          ],
+          "texture": "#gutter"
+        },
+        "up": {
+          "uv": [
+            15.5,
+            0.0,
+            16.0,
+            16.0
+          ],
+          "texture": "#gutter"
+        }
+      }
+    }
+  ]
+}

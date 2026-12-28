@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " O ",
+    "OSO",
+    " O "
+  ],
+  "key": {
+    "O": {
+      "item": "minecraft:black_concrete"
+    },
+    "S": {
+      "item": "minecraft:slime_ball"
+    }
+  },
+  "result": {
+    "item": "bowling:bowling_ball",
+    "count": 1
+  }
+}

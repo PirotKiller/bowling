@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "bowling:pinsetter",
+    "bowling:masking_unit",
+    "bowling:oil_machine",
+    "bowling:ball_return",
+    "bowling:scoring_monitor",
+    "bowling:ball_rack",
+    "bowling:ball_station"
+  ]
+}

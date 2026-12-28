@@ -1,0 +1,11 @@
+{
+  "variants": {
+    "axis=z": {
+      "model": "bowling:block/maple_lane"
+    },
+    "axis=x": {
+      "model": "bowling:block/maple_lane",
+      "y": 90
+    }
+  }
+}

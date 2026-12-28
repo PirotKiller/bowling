@@ -1,0 +1,11 @@
+{
+  "variants": {
+    "axis=z": {
+      "model": "bowling:block/synthetic_lane"
+    },
+    "axis=x": {
+      "model": "bowling:block/synthetic_lane",
+      "y": 90
+    }
+  }
+}

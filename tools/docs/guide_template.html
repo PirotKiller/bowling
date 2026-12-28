@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bowling Mod — Player &amp; Builder Guide (Forge 1.20.1)</title>
+<style>
+  :root {
+    --bg: #f6f3ee;
+    --paper: #ffffff;
+    --ink: #1d1f24;
+    --muted: #5d6470;
+    --line: #e4dfd6;
+    --wood: #e2c495;
+    --wood-dark: #a77c45;
+    --night: #0e1424;
+    --night-2: #16213b;
+    --accent: #1f6fd1;
+    --accent-2: #c8102e;
+    --gold: #e0b020;
+    --ok: #2e8b57;
+    --radius: 12px;
+    --mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+    --display: Bahnschrift, "DIN Alternate", "D-DIN", "Arial Narrow", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 16px; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  a { color: var(--accent); }
+  img { max-width: 100%; display: block; }
+  .pix { image-rendering: pixelated; }
+
+  /* ---------- hero ---------- */
+  header.hero { background: radial-gradient(ellipse at 70% 30%, #23345e 0%, var(--night) 65%);
+                color: #eef3ff; overflow: hidden; }
+  .hero-inner { max-width: 1180px; margin: 0 auto; padding: 48px 28px 0; display: grid;
+                grid-template-columns: 1.05fr 1fr; gap: 32px; align-items: end; }
+  h1, h2, h3, h4, .chip, nav.toc b, th, .cycle span, .control .k { font-family: var(--display); }
+  h2 { font-weight: 600; font-stretch: condensed; }
+  .hero h1 { font-weight: 700; font-size: clamp(2.2rem, 4.5vw, 3.4rem); line-height: 1.05; margin: 0 0 14px; letter-spacing: -0.02em; }
+  .hero h1 span { color: var(--gold); }
+  .hero p.lead { font-size: 1.15rem; color: #c3cee6; max-width: 34em; margin: 0 0 22px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 40px; }
+  .chip { background: #ffffff14; border: 1px solid #ffffff26; border-radius: 99px; padding: 4px 12px; font-size: .85rem; }
+  .hero img { margin-bottom: -6px; filter: drop-shadow(0 24px 40px #0008); }
+
+  /* ---------- layout ---------- */
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 28px; display: grid;
+          grid-template-columns: 220px minmax(0, 1fr); gap: 44px; }
+  nav.toc { position: sticky; top: 0; align-self: start; padding: 28px 0; max-height: 100vh; overflow: auto; }
+  nav.toc b { display: block; font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+  nav.toc a { display: block; color: var(--ink); text-decoration: none; padding: 5px 10px; border-radius: 8px; font-size: .95rem; }
+  nav.toc a:hover { background: #ebe5da; }
+  main { padding: 28px 0 80px; min-width: 0; }
+  section { margin-bottom: 64px; }
+  h2 { font-size: 1.85rem; letter-spacing: -0.01em; margin: 0 0 6px; }
+  h2 + .sub { color: var(--muted); margin: 0 0 22px; }
+  h3 { font-size: 1.2rem; margin: 30px 0 12px; }
+  h4 { margin: 0 0 4px; font-size: 1.05rem; }
+  p { margin: 0 0 14px; }
+  code, kbd { font-family: var(--mono); font-size: .9em; }
+  code { background: #ece6db; padding: 1px 6px; border-radius: 5px; }
+  kbd { background: var(--paper); border: 1px solid #cfc7b8; border-bottom-width: 2px; padding: 1px 7px; border-radius: 6px; }
+  pre { background: var(--night); color: #dfe8ff; padding: 14px 18px; border-radius: var(--radius); overflow-x: auto;
+        font: 14px/1.5 var(--mono); }
+
+  .card { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .note { background: #fff8e6; border: 1px solid #f0dfae; padding: 12px 16px; border-radius: 10px; margin: 16px 0; }
+  .note::before { content: "Note"; display: block; font: 600 .72rem var(--display); letter-spacing: .1em;
+                  text-transform: uppercase; color: #8a6a10; margin-bottom: 2px; }
+  .note.tip { background: #eaf6ef; border-color: #bfe0cc; }
+  .note.tip::before { content: "Tip"; color: #24704a; }
+  .note.warn { background: #fdecee; border-color: #f2c4ca; }
+  .note.warn::before { content: "Watch out"; color: #a51026; }
+  figure { margin: 18px 0; }
+  figcaption { color: var(--muted); font-size: .9rem; margin-top: 6px; }
+
+  /* steps */
+  ol.steps { counter-reset: s; list-style: none; padding: 0; margin: 0; }
+  ol.steps > li { counter-increment: s; position: relative; padding: 0 0 18px 48px; }
+  ol.steps > li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 32px; height: 32px;
+        border-radius: 50%; background: var(--night); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: .95rem; }
+  ol.steps > li b:first-child { display: block; }
+
+  /* plan */
+  .plan { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+  svg { width: 100%; height: auto; }
+  svg .lbl { font: 13px system-ui, sans-serif; fill: var(--ink); }
+  svg .lbl.dim { fill: var(--muted); }
+  svg .lbl.light { fill: #ddd; }
+
+  /* tables */
+  table { width: 100%; border-collapse: collapse; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+  th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  th { background: #f0ebe2; font-size: .82rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  tr:last-child td { border-bottom: 0; }
+  td img.pix { width: 40px; height: 40px; }
+  .bar { display: inline-block; width: 90px; height: 8px; background: #ece6db; border-radius: 9px; margin-right: 8px; vertical-align: middle; overflow: hidden; }
+  .bar span { display: block; height: 100%; background: linear-gradient(90deg, #3a7bd5, #e0413a); }
+  .bar.len span { background: linear-gradient(90deg, #2e8b57, #bfe86a); }
+
+  /* controls */
+  .controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+  .control { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; }
+  .control .k { font-weight: 700; margin-bottom: 4px; }
+
+  /* boards diagram */
+  .boards { display: grid; grid-template-columns: repeat(39, 1fr); height: 34px; border-radius: 6px; overflow: hidden; margin: 10px 0 4px; }
+  .boards div { background: var(--wood); border-right: 1px solid #c9a36f; position: relative; }
+  .boards div.arrow { background: #8a5b2c; }
+  .boards div.pocket { background: var(--gold); }
+  .boards-legend { display: flex; justify-content: space-between; font-size: .8rem; color: var(--muted); }
+
+  /* machines */
+  .mcards { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 16px; }
+  .mcard { display: grid; grid-template-columns: 120px 1fr; gap: 14px; background: var(--paper); border: 1px solid var(--line);
+           border-radius: var(--radius); padding: 14px; align-items: center; }
+  .mcard img { max-height: 120px; margin: auto; }
+  .mcard p { margin: 0; font-size: .95rem; color: #333a44; }
+
+  /* decals */
+  .decals { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 10px; }
+  .decal { display: flex; gap: 12px; align-items: center; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 10px; }
+  .decal img { width: 48px; height: 48px; }
+
+  /* patterns */
+  .patterns { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+  .pattern { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; }
+  .phead { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; }
+  .phead img { width: 48px; height: 48px; }
+  .graph { width: 100%; border-radius: 6px; image-rendering: pixelated; }
+  .pattern p { font-size: .92rem; color: #333a44; margin: 10px 0 0; }
+  .est { font-size: .72rem; background: #fff1c7; color: #7a5a00; padding: 1px 6px; border-radius: 6px; }
+
+  /* pinsetter cycle */
+  .cycle { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .cycle span { background: var(--night-2); color: #e6eeff; padding: 6px 12px; border-radius: 99px; font-size: .88rem; }
+  .cycle i { color: var(--muted); font-style: normal; }
+
+  /* recipes */
+  .recipes { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 12px; }
+  .recipe { display: flex; align-items: center; gap: 12px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 58px); grid-auto-rows: 44px; gap: 3px; background: #8b8b8b; padding: 3px; border-radius: 4px; flex: none; }
+  .cell { background: #c6c6c6; font-size: 9.5px; line-height: 1.1; display: grid; place-items: center; text-align: center; padding: 2px; color: #222; }
+  .cell.empty { background: #b5b5b5; }
+  .arrow { font-size: 1.6rem; color: var(--muted); }
+  .result { display: flex; flex-direction: column; }
+  .result span { color: var(--muted); }
+  .result small { color: var(--muted); font-size: .75rem; }
+
+  /* faq */
+  details { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; margin-bottom: 10px; }
+  summary { cursor: pointer; font-weight: 600; }
+  details p { margin: 10px 0 0; }
+
+  footer { text-align: center; color: var(--muted); font-size: .9rem; padding: 30px 0 50px; border-top: 1px solid var(--line); }
+
+  @media (max-width: 900px) {
+    .hero-inner, .wrap, .plan, .grid2 { grid-template-columns: 1fr; }
+    nav.toc { position: static; max-height: none; padding-bottom: 0; }
+    nav.toc a { display: inline-block; }
+  }
+  @media print {
+    nav.toc { display: none; }
+    .wrap { grid-template-columns: 1fr; }
+    section { break-inside: avoid-page; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div>
+      <h1>Real ten-pin bowling,<br><span>in Minecraft.</span></h1>
+      <p class="lead">Reactive balls that skid, hook and roll on real oil patterns. Rigid-body pins. A working
+        pinsetter with full scoring. Build anything from a basement lane to a 36-lane centre.</p>
+      <div class="chips">
+        <span class="chip">Forge 1.20.1</span><span class="chip">Real 1:1 scale</span>
+        <span class="chip">10 real oil patterns</span><span class="chip">16 ball covers</span>
+        <span class="chip">Multiplayer scoring</span>
+      </div>
+    </div>
+    <img src="{{HERO}}" alt="Two lanes seen from the approach, pinsetters and masking units above the pins">
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="toc" aria-label="Contents">
+    <b>Contents</b>
+    <a href="#start">Getting started</a>
+    <a href="#build">Building a lane</a>
+    <a href="#bowl">How to bowl</a>
+    <a href="#scoring">Pinsetter &amp; scoring</a>
+    <a href="#balls">Bowling balls</a>
+    <a href="#proshop">Pro shop</a>
+    <a href="#oil">Oil patterns</a>
+    <a href="#machines">Blocks &amp; machines</a>
+    <a href="#recipes">Crafting recipes</a>
+    <a href="#physics">How the physics works</a>
+    <a href="#faq">Troubleshooting</a>
+    <a href="#dev">For developers</a>
+  </nav>
+
+<main>
+
+<!-- ============================================================ start -->
+<section id="start">
+  <h2>Getting started</h2>
+  <p class="sub">Run the mod, grab a ball, and you're bowling in about two minutes.</p>
+  <div class="grid2">
+    <div class="card">
+      <h4>Play in the dev environment</h4>
+      <p>Open the <code>Bowling</code> project in IntelliJ and run the Gradle task <b>runClient</b>.
+        If Gradle complains about Java, set <i>Settings → Build → Gradle → Gradle JVM</i> to <b>JDK 17</b>.</p>
+      <pre>./gradlew runClient</pre>
+    </div>
+    <div class="card">
+      <h4>Install in a normal game</h4>
+      <p>Build the jar, then drop it into the <code>mods</code> folder of a Forge <b>1.20.1</b> (47.x) install.</p>
+      <pre>./gradlew build
+# → build/libs/bowling-1.0.0.jar</pre>
+    </div>
+  </div>
+  <div class="note tip">Everything is in the <b>Bowling</b> creative tab: all 16 balls, pins, every oil pattern card,
+    lane blocks, gutters, markings and machines. Every block also has a survival <a href="#recipes">recipe</a>.</div>
+</section>
+
+<!-- ============================================================ build -->
+<section id="build">
+  <h2>Building a lane</h2>
+  <p class="sub">Everything is real size: <b>1 block = 1 metre</b>. A lane is exactly one block wide (39 boards). A regulation lane
+    puts the head pin 60 ft (18.3 blocks) from the foul line. The pinsetter defines the lane, so all distances are measured from it.</p>
+  <div class="note tip"><b>Short on space?</b> Lanes can be shorter. The pinsetter looks back toward the bowler for a <b>Foul Line</b>
+    marking or the first <b>Approach</b> block and uses it as the foul line. Oil patterns and hook scale to fit the shorter lane.
+    Right-click the pinsetter to see the length it measured, for example <i>Lane: 27 ft (approach)</i>. With neither marker, it's a full 60 ft lane.</div>
+
+  <div class="plan">
+    <div class="card">{{LANE_SVG}}</div>
+    <div>
+      <ol class="steps">
+        <li><b>Lay the floor</b>A 1-wide row of <b>25 blocks</b>. Use <i>Maple, Pine, Synthetic Lane</i> or
+          <b>any wood</b> (spruce planks, or another mod's planks). Make the far end a <b>Pin Deck</b> block.</li>
+        <li><b>Add gutters</b>Put a <b>Gutter (Lane Edge)</b> column on both sides; it faces the lane automatically.
+          For lanes side by side, use one <b>Gutter (Between Lanes)</b> column between them (lanes are 2 blocks apart, so 36 lanes = 73 blocks wide).</li>
+        <li><b>Dig the pit</b>Clear the 3 blocks just beyond the pin deck, <b>2 deep</b>. Knocked pins and balls fall in here.</li>
+        <li><b>Place the pinsetter</b>Stand on the approach <b>looking down the lane</b> and place the
+          <b>Pinsetter</b> on top of the pin-deck block. Its facing sets the bowling direction.</li>
+        <li><b>Masking unit</b>One block toward you and one block up from the pinsetter.</li>
+        <li><b>Paint the markings</b>Place the <b>Foul Line</b> on top of the floor block 19 blocks from the deck, then the dots and arrows (see below). Face the pins when placing them.</li>
+        <li><b>Furnish it</b>A <b>Ball Return</b> beside the approach (within 7 blocks of the foul line, hood toward the pins),
+          a <b>Scoring Monitor</b> (hung from the ceiling or standing on the floor), a <b>Ball Rack</b> and a <b>Pro Shop Ball Station</b>.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="grid2" style="margin-top:24px">
+    <figure class="card">{{SECTION_SVG}}</figure>
+    <figure class="card"><img src="{{OVERVIEW}}" alt="Overview of a lane pair">
+      <figcaption>A finished lane pair: edge gutters outside, a shared gutter between the lanes, pinsetters, and masking units.</figcaption></figure>
+  </div>
+
+  <h3>Lane markings</h3>
+  <p>Markings are paper-thin layers that sit on top of any block, like carpet, so your spruce-plank lane still looks like a real one.
+    Arrows point the way you face when you place them.</p>
+  <div class="decals">{{DECALS}}</div>
+  <div class="note">Building in a house? A single lane needs a space about <b>3 blocks wide</b> (gutter, lane, gutter) and
+    <b>28 blocks long</b> (approach, lane, pin deck and pit), plus <b>3 blocks of headroom</b> over the pin end for the pinsetter.</div>
+</section>
+
+<!-- ============================================================ bowl -->
+<section id="bowl">
+  <h2>How to bowl</h2>
+  <p class="sub">Stand on the approach behind the foul line, aim with your view, and throw.</p>
+  <div class="controls">
+    <div class="control"><div class="k">Hold <kbd>Right-click</kbd></div>Swing back. The bar above the hotbar fills and shows your
+      release speed (11.6–21.3 mph). Full power takes about 1.3 s.</div>
+    <div class="control"><div class="k">Release <kbd>Right-click</kbd></div>Bowl in the direction you're looking. The ball leaves from your
+      bowling hand's side, 340 rpm with 45° of axis rotation.</div>
+    <div class="control"><div class="k"><kbd>Sneak</kbd> while releasing</div>Spare shot: 90 rpm, almost no axis rotation, so the ball goes
+      nearly straight. Best with a plastic ball (Storm Ice).</div>
+    <div class="control"><div class="k">Main Hand setting</div><i>Options → Skin Customization → Main Hand</i>. Right-handers hook left;
+      left-handers hook right.</div>
+    <div class="control"><div class="k"><kbd>Right-click</kbd> a rolling ball</div>Pick it straight back up (that roll isn't scored).</div>
+    <div class="control"><div class="k"><kbd>Right-click</kbd> the Ball Return</div>Take your ball once it pops out of the hood.</div>
+  </div>
+
+  <h3>Reading the lane: boards, arrows and the pocket</h3>
+  <p>The lane has 39 boards, numbered from the right edge for a right-hander. The arrows sit on boards 5, 10, 15, 20, 25, 30 and 35.
+    A right-hander wants to hit the <b>1–3 pocket at board 17½</b>, entering at about 4–6°.</p>
+  <div class="boards" aria-hidden="true">
+    <div></div><div></div><div></div><div class="arrow"></div><div></div><div></div><div></div><div></div><div class="arrow"></div><div></div><div></div><div></div><div></div><div class="arrow"></div><div></div><div></div><div class="pocket"></div><div class="pocket"></div><div class="arrow"></div><div></div><div></div><div></div><div></div><div class="arrow"></div><div></div><div></div><div></div><div></div><div class="arrow"></div><div></div><div></div><div></div><div></div><div class="arrow"></div><div></div><div></div><div></div><div></div><div></div>
+  </div>
+  <div class="boards-legend"><span>← left gutter (board 39)</span><span><b style="color:#8a5b2c">■</b> arrows &nbsp; <b style="color:var(--gold)">■</b> pocket (17–18)</span><span>board 1 (right gutter) →</span></div>
+
+  <div class="grid2" style="margin-top:18px">
+    <div class="card">
+      <h4>A good first shot (right-handed, House Shot)</h4>
+      <ol>
+        <li>Stand about 20 boards from the right (lane centre).</li>
+        <li>Look slightly right of straight, about 2–3°, toward the second arrow.</li>
+        <li>Swing to around 17 mph and release.</li>
+      </ol>
+      <p>The ball skids out to the right through the oil, then hooks back hard on the dry backend into the pocket.</p>
+    </div>
+    <div class="card">
+      <h4>Adjusting</h4>
+      <ul>
+        <li><b>Ball crossing over</b> (hitting left of the head pin): move your feet left and keep your target, or use a weaker or longer-length ball.</li>
+        <li><b>Ball not hooking enough</b>: move right, throw a little slower, or use a stronger ball.</li>
+        <li><b>Spares</b>: sneak, use a Storm Ice, and throw straight at the pins.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note warn"><b>Fouls.</b> If you are past the foul line when you release, the ball counts as a foul: it scores 0
+    and any pins it knocks down are put back.</div>
+</section>
+
+<!-- ============================================================ scoring -->
+<section id="scoring">
+  <h2>Pinsetter &amp; scoring</h2>
+  <p class="sub">The pinsetter works like a real machine and keeps everyone's score.</p>
+  <div class="grid2">
+    <figure class="card"><img src="{{DECK}}" alt="Ten pins on the deck in their triangle"><figcaption>Pins stand on their spots
+      12 inches apart and are full rigid bodies: they tip, wobble, slide, bounce off the kickbacks and take out their neighbours.</figcaption></figure>
+    <div>
+      <h3 style="margin-top:0">After every ball</h3>
+      <p>Once the pins settle (1–5 s), the machine counts what's standing and cycles:</p>
+      <div class="cycle"><span>Guard drops</span><i>→</i><span>Table picks up standing pins</span><i>→</i><span>Sweep clears deadwood</span><i>→</i>
+        <span>Respot <i style="color:#9fb3d9">or</i> new rack</span><i>→</i><span>Table &amp; guard rise</span></div>
+      <p style="margin-top:12px">After a first ball that wasn't a strike, your standing pins are respotted for the spare. After a strike, a second ball, or a fresh
+        10th-frame rack, you get a full new rack. A full respot cycle takes about 6 seconds.</p>
+      <div class="note">A ball thrown while the machine is still cycling is a <b>dead ball</b>. It isn't scored, and the sweep may knock it back to you.</div>
+    </div>
+  </div>
+
+  <h3>Scoring</h3>
+  <ul>
+    <li><b>Standard ten-pin rules.</b> Strikes add your next two balls, spares add your next one. The 10th frame gives bonus balls after a strike or spare. 300 is perfect.</li>
+    <li><b>Join a game by bowling.</b> Up to 6 bowlers per lane, each with their own sheet. When your game is complete, your next ball starts a new one, and your last score is kept.</li>
+    <li><b>Feedback after every ball.</b> The text above your hotbar shows <i>STRIKE!</i>, <i>SPARE!</i>, the pin count, <i>split!</i>, <i>FOUL</i> or <i>Gutter ball</i>, plus your release speed and running score.</li>
+    <li><b>On-screen scoresheet</b> at the top of your screen while you stand on a lane's approach, with a small diagram of the standing pins (head pin at the bottom).</li>
+    <li><b>Pinsetter console</b> (right-click the pinsetter): pin diagram, all bowlers' totals, the current oil pattern, and buttons for
+      <b>New Game</b> (clears the sheet and resets) and <b>Reset Pins</b> (full new rack).</li>
+    <li><b>Scoring Monitor</b> hung above the approach shows the two nearest lanes live.</li>
+  </ul>
+  <figure class="card"><img class="pix" src="{{GUI}}" alt="Oil machine, ball station and pinsetter screens, and the scoresheet HUD">
+    <figcaption>GUI textures: oil machine console, pro-shop ball station, pinsetter console, and the scoresheet HUD (bottom).</figcaption></figure>
+</section>
+
+<!-- ============================================================ balls -->
+<section id="balls">
+  <h2>Bowling balls</h2>
+  <p class="sub">Sixteen covers based on real balls (colourways only, no logos), each with realistic default specs.</p>
+  <figure><img src="{{LINEUP}}" alt="All sixteen bowling balls"></figure>
+  <div class="grid2">
+    <div class="card"><h4>Hook (1–10)</h4><p>How much the coverstock grips the <b>dry</b> part of the lane. Reactive balls (Jackal) are 8–10,
+      urethane (Pitch Black) is mid, and plastic spare and house balls are 1.5–2.</p></div>
+    <div class="card"><h4>Length (1–10)</h4><p>Where the ball reads the lane. <b>1</b> grabs early and arcs smoothly (good on heavy oil);
+      <b>10</b> skids long through the oil and snaps hard on the backend.</p></div>
+  </div>
+  <p style="margin-top:14px"><b>Weight</b> (6–16 lb) changes pin carry: heavier balls deflect less and drive through the pins.
+    Lighter balls come off the hand slightly faster.</p>
+  <table>
+    <thead><tr><th></th><th>Ball</th><th>Weight</th><th>Hook</th><th>Length</th></tr></thead>
+    <tbody>{{BALL_ROWS}}</tbody>
+  </table>
+</section>
+
+<!-- ============================================================ proshop -->
+<section id="proshop">
+  <h2>Pro shop: customising balls</h2>
+  <p class="sub">The <b>Pro Shop Ball Station</b> is a drill press with a layout tablet.</p>
+  <ol class="steps">
+    <li><b>Open it</b>Right-click the station and put a bowling ball in the slot under the preview.</li>
+    <li><b>Pick a cover</b>Use the <kbd>&lt;</kbd> <kbd>&gt;</kbd> arrows at the top to choose any of the 16 skins. The preview updates live.</li>
+    <li><b>Set the specs</b>Drag the sliders: <b>Weight</b> 6–16 lb, <b>Hook</b> 1–10, <b>Length</b> 1–10 (in steps of 0.5).</li>
+    <li><b>Drill</b>Press <b>Drill</b> to apply. The ball sits in the vise on the station, and its tooltip shows the new specs.</li>
+  </ol>
+</section>
+
+<!-- ============================================================ oil -->
+<section id="oil">
+  <h2>Oil patterns</h2>
+  <p class="sub">Oil is what makes bowling a game of adjustments. Every lane carries its own oil, foot by foot and board by board.</p>
+  <div class="grid2">
+    <div class="card">
+      <h4>Conditioning a lane</h4>
+      <ol>
+        <li>Place the <b>Lane Conditioning Machine</b> on the lane near the foul line, facing the pins.</li>
+        <li>Right-click it. Pick a pattern with <kbd>&lt;</kbd> <kbd>&gt;</kbd> and watch the lane graph (it should say <i>Lane found</i>).</li>
+        <li>Press <b>Condition Lane</b>. The machine strips the old oil and lays the new pattern as it walks to the pins, then drives back (about 14 s).</li>
+      </ol>
+      <p>Shortcut: right-click the machine with an <b>Oil Pattern Card</b> to load that pattern.</p>
+    </div>
+    <div class="card">
+      <h4>How oil changes the game</h4>
+      <ul>
+        <li><b>Oil</b> = low friction, so the ball skids. <b>Dry boards</b> = high friction, so it hooks.</li>
+        <li><b>Length</b> sets where the backend starts. Short patterns hook early; long patterns hook late.</li>
+        <li><b>Ratio</b> compares centre oil to outside oil. A house shot at 8:1 funnels the ball to the pocket; sport patterns near 1:1 are flat and punish misses.</li>
+        <li><b>Breakdown.</b> Every ball soaks up a little oil along its path and drags some further down the lane, so lanes change as you bowl. Re-oil to reset.</li>
+      </ul>
+      <p>New lanes start with the <b>House Shot</b>. You can faintly see the oil sheen on the lane.</p>
+    </div>
+  </div>
+  <h3>The ten patterns</h3>
+  <p>Lane graphs: distance from the foul line runs left to right (60 ft), boards run bottom to top. Brighter means more oil, and the dotted yellow line marks the pattern length.</p>
+  <div class="patterns">{{PATTERNS}}</div>
+  <div class="note">Lengths, volumes and ratios come from published PBA and USBC pattern sheets. Values marked <span class="est">est.</span> were not fully published and are estimates.</div>
+</section>
+
+<!-- ============================================================ machines -->
+<section id="machines">
+  <h2>Blocks &amp; machines</h2>
+  <p class="sub">What each block does and how to use it.</p>
+  <div class="mcards">{{MACHINES}}</div>
+  <h3>Lane surfaces</h3>
+  <p><b>Maple Lane</b>, <b>Pine Lane</b>, <b>Synthetic Lane</b>, <b>Approach</b> and <b>Pin Deck</b> are 39-board lane blocks.
+    The boards run along the direction you face when placing them. They're optional: any solid block works as a lane.</p>
+</section>
+
+<!-- ============================================================ recipes -->
+<section id="recipes">
+  <h2>Crafting recipes</h2>
+  <p class="sub">All vanilla ingredients. Shapeless recipes can go in any slots.</p>
+  {{RECIPES}}
+  <p style="margin-top:14px">Crafted balls come out as a red house ball and crafted pattern cards as the House Shot. Change them at the pro shop or the oil machine.</p>
+</section>
+
+<!-- ============================================================ physics -->
+<section id="physics">
+  <h2>How the physics works</h2>
+  <p class="sub">The mod doesn't fake the hook: it simulates it.</p>
+  <div class="grid2">
+    <div class="card">
+      <h4>The ball: skid → hook → roll</h4>
+      <p>The ball's contact point slips across the lane. Friction from that slip both slows the ball and changes its spin, so the
+        slip shrinks until the ball rolls. Friction depends on the oil under the ball and on the ball's hook and length ratings.
+        That's what produces the skid in the oily heads, the hook on the dry backend, and the roll into the pins.</p>
+      <p>Ball weight, a realistic radius of gyration, rev rate and axis rotation all come from real bowling numbers.</p>
+    </div>
+    <div class="card">
+      <h4>The pins: rigid bodies</h4>
+      <p>Each pin is a USBC-spec rigid body: 3 lb 6 oz, 15" tall, with the centre of mass 5.7" up. Its shape is made of six spheres
+        along its curve plus a flat base. Contacts with the floor, gutters, kickbacks, pit curtain, other pins and the ball are solved at
+        800 Hz with friction and bounce. Untouched pins stay perfectly still.</p>
+    </div>
+  </div>
+  <h3>Measured in testing</h3>
+  <table>
+    <thead><tr><th>Check</th><th>Result</th></tr></thead>
+    <tbody>
+      <tr><td>Untouched rack, 5 s of simulation</td><td>10/10 standing, all asleep</td></tr>
+      <tr><td>Entry angle into the pocket (strong ball, 17 mph)</td><td>3.5–5.5° depending on pattern</td></tr>
+      <tr><td>Speed loss from release to pins</td><td>17 → ~14 mph</td></tr>
+      <tr><td>Strike window on the House Shot</td><td>about 3 boards around the pocket</td></tr>
+      <tr><td>Typical leaves</td><td>light hit: 7-8 · high hit: 3-6-10, 6-9-10</td></tr>
+      <tr><td>Plastic spare ball, straight at the head pin</td><td>straight path, no hook</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============================================================ faq -->
+<section id="faq">
+  <h2>Troubleshooting</h2>
+  <details><summary>My ball rolled but nothing was scored.</summary>
+    <p>Throws are scored only if you release on a lane's approach (within about 6 blocks behind the foul line) and the pinsetter is
+      ready. Balls thrown mid-cycle are dead balls. Also check the pinsetter faces down the lane, away from you.</p></details>
+  <details><summary>The pins sink into the floor when they fall back.</summary>
+    <p>Dig the pit: clear the 3 blocks beyond the pin deck, 2 deep. The physics treats that area as a pit even if blocks are there.</p></details>
+  <details><summary>The oil machine says "No lane here".</summary>
+    <p>It has to sit on the lane's centre line, at lane height, within about 6 blocks of the foul line, and a pinsetter must exist at the
+      end of that lane. Place the pinsetter first.</p></details>
+  <details><summary>The gutter faces the wrong way.</summary>
+    <p>Lane-edge gutters look for the lane next to them when placed. Lay the lane floor first, then place the gutters. You can also break one and place it again while facing the other way.</p></details>
+  <details><summary>The scoresheet doesn't show up.</summary>
+    <p>It appears while you stand on a lane's approach (behind the foul line, or up to 2 blocks past it) with no menu open.</p></details>
+  <details><summary>Where did my ball go?</summary>
+    <p>It goes to the nearest Ball Return within 7 blocks of the foul line. With no return nearby, it goes into your inventory or
+      drops just behind the foul line. Balls rolled off a lane drop as an item when they stop.</p></details>
+  <details><summary>Gradle won't start / wrong Java.</summary>
+    <p>Forge 1.20.1 needs Gradle to run on <b>JDK 17</b>. In IntelliJ set the Gradle JVM to 17. In a terminal, set
+      <code>JAVA_HOME</code> to a JDK 17 install before running <code>./gradlew</code>.</p></details>
+</section>
+
+<!-- ============================================================ dev -->
+<section id="dev">
+  <h2>For developers</h2>
+  <div class="grid2">
+    <div class="card">
+      <h4>Project layout</h4>
+      <ul>
+        <li><code>src/main/java/me/pirot/bowling/lane</code>: physics, oil, scoring, lane geometry</li>
+        <li><code>…/block</code>, <code>…/block/entity</code>: blocks and machines</li>
+        <li><code>…/entity</code>: the bowling ball entity</li>
+        <li><code>…/client</code>: renderers, screens, HUD, sounds</li>
+        <li><code>tools/assetgen</code>: Python generator for every model, texture, recipe and loot table</li>
+        <li><code>ASSETS.md</code>: model anchors, scales and conventions</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Commands</h4>
+<pre>python tools/assetgen/main.py      # regenerate assets
+python tools/assetgen/validate.py  # check references
+./gradlew physicsTest              # headless physics check
+./gradlew runGameTestServer        # in-world tests
+python tools/docs/build_guide.py   # rebuild this guide</pre>
+    </div>
+  </div>
+</section>
+
+</main>
+</div>
+<footer>Bowling mod for Minecraft Forge 1.20.1 · ball covers are colourways inspired by real equipment; no manufacturer logos are used.</footer>
+</body>
+</html>

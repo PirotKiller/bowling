@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "design=classic,facing=north": {
+      "model": "bowling:block/masking_unit/classic"
+    },
+    "design=classic,facing=east": {
+      "model": "bowling:block/masking_unit/classic",
+      "y": 90
+    },
+    "design=classic,facing=south": {
+      "model": "bowling:block/masking_unit/classic",
+      "y": 180
+    },
+    "design=classic,facing=west": {
+      "model": "bowling:block/masking_unit/classic",
+      "y": 270
+    },
+    "design=cosmic,facing=north": {
+      "model": "bowling:block/masking_unit/cosmic"
+    },
+    "design=cosmic,facing=east": {
+      "model": "bowling:block/masking_unit/cosmic",
+      "y": 90
+    },
+    "design=cosmic,facing=south": {
+      "model": "bowling:block/masking_unit/cosmic",
+      "y": 180
+    },
+    "design=cosmic,facing=west": {
+      "model": "bowling:block/masking_unit/cosmic",
+      "y": 270
+    },
+    "design=retro,facing=north": {
+      "model": "bowling:block/masking_unit/retro"
+    },
+    "design=retro,facing=east": {
+      "model": "bowling:block/masking_unit/retro",
+      "y": 90
+    },
+    "design=retro,facing=south": {
+      "model": "bowling:block/masking_unit/retro",
+      "y": 180
+    },
+    "design=retro,facing=west": {
+      "model": "bowling:block/masking_unit/retro",
+      "y": 270
+    },
+    "design=strike,facing=north": {
+      "model": "bowling:block/masking_unit/strike"
+    },
+    "design=strike,facing=east": {
+      "model": "bowling:block/masking_unit/strike",
+      "y": 90
+    },
+    "design=strike,facing=south": {
+      "model": "bowling:block/masking_unit/strike",
+      "y": 180
+    },
+    "design=strike,facing=west": {
+      "model": "bowling:block/masking_unit/strike",
+      "y": 270
+    }
+  }
+}

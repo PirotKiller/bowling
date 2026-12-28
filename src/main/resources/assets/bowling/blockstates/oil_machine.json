@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "bowling:block/oil_machine"
+    },
+    "facing=east": {
+      "model": "bowling:block/oil_machine",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "bowling:block/oil_machine",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "bowling:block/oil_machine",
+      "y": 270
+    }
+  }
+}

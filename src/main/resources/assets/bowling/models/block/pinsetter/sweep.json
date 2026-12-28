@@ -1,0 +1,216 @@
+{
+  "textures": {
+    "particle": "bowling:block/machine/sweep",
+    "sweep": "bowling:block/machine/sweep",
+    "metal": "bowling:block/machine/metal_brushed"
+  },
+  "elements": [
+    {
+      "from": [
+        -3.5,
+        0.5,
+        16
+      ],
+      "to": [
+        19.5,
+        4.5,
+        17
+      ],
+      "name": "sweep_bar",
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            4,
+            16,
+            12
+          ],
+          "texture": "#sweep"
+        },
+        "east": {
+          "uv": [
+            15,
+            11.5,
+            16,
+            15.5
+          ],
+          "texture": "#metal"
+        },
+        "south": {
+          "uv": [
+            0,
+            4,
+            16,
+            12
+          ],
+          "texture": "#sweep"
+        },
+        "west": {
+          "uv": [
+            0,
+            11.5,
+            1,
+            15.5
+          ],
+          "texture": "#metal"
+        },
+        "up": {
+          "uv": [
+            0.0,
+            0,
+            16.0,
+            1
+          ],
+          "texture": "#metal"
+        },
+        "down": {
+          "uv": [
+            0.0,
+            15,
+            16.0,
+            16
+          ],
+          "texture": "#metal"
+        }
+      }
+    },
+    {
+      "from": [
+        -3.5,
+        4.5,
+        16
+      ],
+      "to": [
+        -2.5,
+        21,
+        17
+      ],
+      "name": "sweep_arm",
+      "faces": {
+        "north": {
+          "uv": [
+            2.5,
+            0.0,
+            3.5,
+            16.0
+          ],
+          "texture": "#metal"
+        },
+        "east": {
+          "uv": [
+            15,
+            0.0,
+            16,
+            16.0
+          ],
+          "texture": "#metal"
+        },
+        "south": {
+          "uv": [
+            12.5,
+            0.0,
+            13.5,
+            16.0
+          ],
+          "texture": "#metal"
+        },
+        "west": {
+          "uv": [
+            0,
+            0.0,
+            1,
+            16.0
+          ],
+          "texture": "#metal"
+        },
+        "up": {
+          "uv": [
+            12.5,
+            0,
+            13.5,
+            1
+          ],
+          "texture": "#metal"
+        },
+        "down": {
+          "uv": [
+            12.5,
+            15,
+            13.5,
+            16
+          ],
+          "texture": "#metal"
+        }
+      }
+    },
+    {
+      "from": [
+        18.5,
+        4.5,
+        16
+      ],
+      "to": [
+        19.5,
+        21,
+        17
+      ],
+      "name": "sweep_arm",
+      "faces": {
+        "north": {
+          "uv": [
+            12.5,
+            0.0,
+            13.5,
+            16.0
+          ],
+          "texture": "#metal"
+        },
+        "east": {
+          "uv": [
+            15,
+            0.0,
+            16,
+            16.0
+          ],
+          "texture": "#metal"
+        },
+        "south": {
+          "uv": [
+            2.5,
+            0.0,
+            3.5,
+            16.0
+          ],
+          "texture": "#metal"
+        },
+        "west": {
+          "uv": [
+            0,
+            0.0,
+            1,
+            16.0
+          ],
+          "texture": "#metal"
+        },
+        "up": {
+          "uv": [
+            2.5,
+            0,
+            3.5,
+            1
+          ],
+          "texture": "#metal"
+        },
+        "down": {
+          "uv": [
+            2.5,
+            15,
+            3.5,
+            16
+          ],
+          "texture": "#metal"
+        }
+      }
+    }
+  ]
+}

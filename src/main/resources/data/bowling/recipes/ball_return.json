@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CCC",
+    "I I",
+    "III"
+  ],
+  "key": {
+    "C": {
+      "item": "minecraft:blue_concrete"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "result": {
+    "item": "bowling:ball_return",
+    "count": 1
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "bowling:block/pinsetter"
+    },
+    "facing=east": {
+      "model": "bowling:block/pinsetter",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "bowling:block/pinsetter",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "bowling:block/pinsetter",
+      "y": 270
+    }
+  }
+}

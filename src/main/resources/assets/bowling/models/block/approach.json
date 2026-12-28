@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "bowling:block/lane/approach",
+    "up": "bowling:block/lane/approach",
+    "down": "bowling:block/lane/approach_side",
+    "north": "bowling:block/lane/approach_side",
+    "south": "bowling:block/lane/approach_side",
+    "east": "bowling:block/lane/approach_side",
+    "west": "bowling:block/lane/approach_side"
+  }
+}

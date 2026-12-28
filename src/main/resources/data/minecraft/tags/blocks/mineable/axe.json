@@ -1,0 +1,19 @@
+{
+  "replace": false,
+  "values": [
+    "bowling:maple_lane",
+    "bowling:pine_lane",
+    "bowling:synthetic_lane",
+    "bowling:approach",
+    "bowling:pin_deck",
+    "bowling:gutter",
+    "bowling:gutter_edge",
+    "bowling:foul_line",
+    "bowling:approach_dots",
+    "bowling:lane_dots",
+    "bowling:lane_arrows",
+    "bowling:range_finders",
+    "bowling:pin_spots",
+    "bowling:lane_boards"
+  ]
+}

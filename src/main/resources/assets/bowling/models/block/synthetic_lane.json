@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "bowling:block/lane/synthetic_lane",
+    "up": "bowling:block/lane/synthetic_lane",
+    "down": "bowling:block/lane/synthetic_lane_side",
+    "north": "bowling:block/lane/synthetic_lane_side",
+    "south": "bowling:block/lane/synthetic_lane_side",
+    "east": "bowling:block/lane/synthetic_lane_side",
+    "west": "bowling:block/lane/synthetic_lane_side"
+  }
+}

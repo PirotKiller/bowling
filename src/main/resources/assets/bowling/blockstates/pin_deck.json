@@ -1,0 +1,11 @@
+{
+  "variants": {
+    "axis=z": {
+      "model": "bowling:block/pin_deck"
+    },
+    "axis=x": {
+      "model": "bowling:block/pin_deck",
+      "y": 90
+    }
+  }
+}

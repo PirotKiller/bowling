@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "bowling:block/decal/approach_dots"
+    },
+    "facing=east": {
+      "model": "bowling:block/decal/approach_dots",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "bowling:block/decal/approach_dots",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "bowling:block/decal/approach_dots",
+      "y": 270
+    }
+  }
+}
